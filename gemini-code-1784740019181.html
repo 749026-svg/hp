@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEON CYBER - PORTFOLIO</title>
+    <style>
+        /* --- RESET & BASE STYLES --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+        }
+
+        body {
+            background-color: #0a0516;
+            color: #ffffff;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(rgba(18, 10, 36, 0.4) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(18, 10, 36, 0.4) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* --- NEO-CYBER GLOW EFFECT --- */
+        .glow-cyan {
+            text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #00f0ff;
+        }
+        .glow-pink {
+            text-shadow: 0 0 5px #ff007f, 0 0 10px #ff007f, 0 0 20px #ff007f;
+        }
+
+        /* 中二病・強調テキスト用 */
+        .highlight-word {
+            color: #ff007f;
+            font-weight: 900;
+            font-style: italic;
+            text-shadow: 0 0 8px #ff007f;
+            letter-spacing: 1px;
+        }
+        .term-sub {
+            font-size: 0.6rem;
+            display: block;
+            color: #00f0ff;
+            text-shadow: 0 0 4px #00f0ff;
+            letter-spacing: 2px;
+            margin-bottom: -4px;
+        }
+
+        /* --- HEADER & NAV --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(10, 5, 22, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #00f0ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: #ff007f;
+            text-shadow: 0 0 8px #ff007f;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+            padding: 0 20px;
+            background: radial-gradient(circle, rgba(26,11,62,0.4) 0%, rgba(10,5,22,1) 80%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 5%;
+            width: 90%;
+            height: 80%;
+            border: 2px solid rgba(255, 0, 127, 0.3);
+            border-radius: 10px;
+            pointer-events: none;
+            box-shadow: inset 0 0 20px rgba(0, 240, 255, 0.1), 0 0 20px rgba(255, 0, 127, 0.1);
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: #00f0ff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite alternate;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            letter-spacing: 3px;
+            color: #ff007f;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: 4px;
+            position: relative;
+            color: #ffffff;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #ff007f;
+            margin: 15px auto 0;
+            box-shadow: 0 0 10px #ff007f;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 240, 255, 0.1);
+        }
+
+        .about-img-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #05020a;
+            border: 2px solid #00f0ff;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(0, 240, 255, 0.6);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-img-placeholder::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        .about-img-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: #ff007f;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            line-height: 2;
+            color: #cccccc;
+            margin-bottom: 20px;
+        }
+
+        /* --- GALLERY SECTION --- */
+        /* タブ用のスタイルは不要になったため削除しました */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            /* 常に表示するためdisplay: none等は解除 */
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .gallery-item {
+            position: relative;
+            background: #120a24;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            border-color: #00f0ff;
+            box-shadow: 0 5px 15px rgba(0, 240, 255, 0.2);
+        }
+
+        .item-img-box {
+            width: 100%;
+            height: 250px;
+            background: #05020a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+        }
+        
+        .item-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .item-info {
+            padding: 20px;
+            background: rgba(18, 10, 36, 0.9);
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .copyright-tag {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: #ff007f;
+            background: rgba(255, 0, 127, 0.1);
+            padding: 2px 8px;
+            border: 1px solid rgba(255, 0, 127, 0.3);
+            border-radius: 3px;
+            font-family: monospace;
+        }
+
+        /* --- CONTACT SECTION --- */
+        .contact-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.1);
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .contact-desc {
+            color: #cccccc;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: #ff007f;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            background: rgba(10, 5, 22, 0.6);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            border-radius: 4px;
+            padding: 12px 15px;
+            color: #ffffff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: #ff007f;
+            box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+        }
+
+        textarea.form-input {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: transparent;
+            border: 2px solid #00f0ff;
+            color: #00f0ff;
+            padding: 15px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.1);
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #00f0ff;
+            color: #0a0516;
+            box-shadow: 0 0 20px #00f0ff;
+        }
+
+        /* --- FOOTER & COPYRIGHT NOTICE --- */
+        footer {
+            background: #05020a;
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255, 0, 127, 0.2);
+            font-size: 0.85rem;
+            color: #888888;
+        }
+
+        .legal-notice {
+            max-width: 800px;
+            margin: 0 auto 20px;
+            padding: 15px;
+            background: rgba(255, 0, 127, 0.05);
+            border: 1px dashed rgba(255, 0, 127, 0.3);
+            color: #aaa;
+            line-height: 1.6;
+            font-size: 0.8rem;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            from { text-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff; }
+            to { text-shadow: 0 0 10px #00f0ff, 0 0 20px #00f0ff, 0 0 30px #00f0ff; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        html {
+            scroll-behavior: smooth; /* スムーズスクロールを有効化 */
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 3rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            header { padding: 20px; }
+            nav ul { gap: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo glow-cyan">NC_PORTFOLIO</div>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <h1 class="hero-title glow-cyan">Hello,Everyone</h1>
+        <p class="hero-subtitle glow-pink">MY DIGITAL PORTFOLIO</p>
+    </section>
+
+    <!-- ABOUT SECTION (中二病カスタマイズ版) -->
+    <section id="about" class="container">
+        <h2 class="section-title">ABOUT ME</h2>
+        <div class="about-grid">
+            <div class="about-img-placeholder">
+                <img src="4CE9509D-600A-45C6-903B-DA9D19A42228.png" alt="作成者の肖像写真。髪が長い">
+            </div>
+            <div class="about-text">
+                <h3>
+                    <span class="term-sub">THE OBSERVATORY OF DATA</span>
+                    <span class="highlight-word">とある短期大学・情報科学ゼミ</span>所属
+                </h3>
+                <p>
+                    電子の海より観測されし存在。過酷な現実世界と数多の電脳世界を行き来する旅人である。
+                </p>
+                <p>
+                    我が至高のルーティン、それは数多の異世界を渡り歩き、己の限界を試し続ける行為――すなわち<br>
+                    <span class="term-sub">VIRTUAL CHRONICLE</span>
+                    <strong>【 <span class="highlight-word">電脳遊戯（ゲーム）の遂行</span> 】</strong>に他ならない。
+                </p>
+                <p>
+                    この忘却のアーカイブ（ポートフォリオ）には、我が魂 of 共鳴者である<span class="highlight-word">「精神の依代（ぬいぐるみ）」</span>と共に紡いだ物語の断片が刻印されている。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="gallery" class="container">
+        <h2 class="section-title">MY FRIENDS - ARCHIVE</h2>
+        
+        <!-- タブボタンエリアを削除しました -->
+
+        <!-- 
+            「MY FRIENDS」の内容のみを残し、常に表示されるグリッドにしました。
+            IDやactiveクラスも不要になったため整理しています。
+        -->
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <div class="item-img-box"><img src="IMG_0738.jpg" alt="その奥にある瞳は何を見据えている"></div>
+                <div class="item-info">
+                    <h4 class="item-title">小さくて、かわいらしい。</h4>
+                    <span class="copyright-tag">Photo by Creator (Plush Culture)</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-img-box"><img src="IMG_0739.jpg" alt="偶然の１枚"></div>
+                <div class="item-info">
+                    <h4 class="item-title">ぬいぐるみの、山。</h4>
+                    <span class="copyright-tag">Photo by Creator (Plush Culture)</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-img-box"><img src="IMG_0112.jpeg" alt="ぬいぐるみの写真。２段重ね"></div>
+                <div class="item-info">
+                    <h4 class="item-title">ぬいぐるみ、２段重ねである。</h4>
+                    <span class="copyright-tag">Photo by Creator (Plush Culture)</span>
+                </div>
+            </div>
+
+            <div class="gallery-item">
+                <div class="item-img-box"><img src="7B7E99CF-09F7-4D70-820C-708E15497B0F.jpeg" alt="ぬいぐるみの写真。寝ている"></div>
+                <div class="item-info">
+                    <h4 class="item-title">ぬいぐるみが、寝ている。</h4>
+                    <span class="copyright-tag">Photo by Creator (Plush Culture)</span>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="container">
+        <h2 class="section-title">CONNECT</h2>
+        <div class="contact-box">
+            <p class="contact-desc">
+                我が観測データ、電脳遊戯に関する戦記、あるいは精神の依代（ぬいぐるみ）に関する接触を試みる者は、以下の周波数（電脳フォーム）より精神波を送信せよ。
+            </p>
+            <form class="contact-form" onsubmit="sendSignal(event)">
+                <div class="form-group">
+                    <label for="name">Identifier（御名 / 組織名）</label>
+                    <input type="text" id="name" class="form-input" placeholder="例：名無き旅人" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Frequency（電脳返信用アドレス）</label>
+                    <input type="email" id="email" class="form-input" placeholder="例：cyber-gate@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Transmission（送信メッセージ）</label>
+                    <textarea id="message" class="form-input" placeholder="例：電脳世界より、同調のシグナルを送る..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">通信開始 / SEND SIGNAL</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="legal-notice">
+            <!-- ゲームに関する注意書きを削除しました -->
+            当サイトはゼミ内の教育・研究目的（著作権法第35条に基づく引用・使用）に準拠して制作された成果物です。
+        </div>
+        <p>&copy; 2026 NEON CYBER Portfolio. Built for Seminar Class.</p>
+    </footer>
+
+    <!-- JAVASCRIPT FOR FORM -->
+    <script>
+        // タブ切り替え関数(switchTab)は不要になったため削除しました。
+
+        // 送信シミュレーション（中二病アラート）
+        function sendSignal(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            alert(`―― 警告：精神波を受信 ――\n\n『${name}』より送信された秘匿シグナルを電子の深淵で感知しました。\n我が電脳魔術（ゼミでの作業等）の合間に内容を確認し、折り返し精神通信を試みます。\n\n（送信完了！）`);
+            // フォームをリセット
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
